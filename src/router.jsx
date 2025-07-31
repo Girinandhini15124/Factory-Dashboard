@@ -9,6 +9,8 @@ import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import FarmerDashboard from './pages/FarmerDashboard';
+import FarmerListings from './pages/FarmerListings';
+import FarmerOffers from './pages/FarmerOffers';
 import FactoryDashboard from './pages/FactoryDashboard';
 import AdminDashboard from './pages/AdminDashboard';
 import CreateListing from './pages/CreateListing';
@@ -50,6 +52,14 @@ export const router = createBrowserRouter([
       {
         path: 'dashboard',
         element: <FarmerDashboard />,
+      },
+      {
+        path: 'listings',
+        element: <FarmerListings />,
+      },
+      {
+        path: 'offers',
+        element: <FarmerOffers />,
       },
       {
         path: 'create-listing',
