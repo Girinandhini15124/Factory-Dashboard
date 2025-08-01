@@ -27,7 +27,6 @@ const FarmerListings = () => {
       description: 'High-quality wheat straw bales suitable for paper production and animal bedding.',
       location: 'Springfield, IL',
       qualityGrade: 'A',
-      images: ['https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400'],
     },
     {
       id: 2,
@@ -43,7 +42,6 @@ const FarmerListings = () => {
       description: 'Clean corn husks perfect for packaging and crafts.',
       location: 'Springfield, IL',
       qualityGrade: 'B',
-      images: ['https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400'],
     },
     {
       id: 3,
@@ -59,7 +57,51 @@ const FarmerListings = () => {
       description: 'Premium rice straw for mulching and composting.',
       location: 'Springfield, IL',
       qualityGrade: 'A',
-      images: ['https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400'],
+    },
+    {
+      id: 4,
+      title: 'Coconut Shells',
+      category: 'Shells',
+      quantity: 150,
+      unit: 'kg',
+      pricePerUnit: 4.5,
+      status: 'active',
+      views: 35,
+      offers: 4,
+      createdAt: '2024-01-22',
+      description: 'Clean coconut shells perfect for activated carbon production.',
+      location: 'Springfield, IL',
+      qualityGrade: 'A',
+    },
+    {
+      id: 5,
+      title: 'Sugarcane Bagasse',
+      category: 'Bagasse',
+      quantity: 1000,
+      unit: 'kg',
+      pricePerUnit: 1.8,
+      status: 'active',
+      views: 42,
+      offers: 6,
+      createdAt: '2024-01-18',
+      description: 'High-quality sugarcane bagasse for paper and biofuel production.',
+      location: 'Springfield, IL',
+      qualityGrade: 'B',
+    },
+    {
+      id: 6,
+      title: 'Banana Leaves',
+      category: 'Leaves',
+      quantity: 200,
+      unit: 'kg',
+      pricePerUnit: 3.2,
+      status: 'active',
+      views: 25,
+      offers: 3,
+      createdAt: '2024-01-25',
+      description: 'Fresh banana leaves for packaging and traditional crafts.',
+      location: 'Springfield, IL',
+      qualityGrade: 'A',
     },
   ]);
 
@@ -71,7 +113,23 @@ const FarmerListings = () => {
 
   const [sortBy, setSortBy] = useState('createdAt');
 
-  const categories = ['Straw', 'Husks', 'Stalks', 'Shells', 'Chaff', 'Bagasse', 'Other'];
+  const categories = [
+    'Straw', 
+    'Husks', 
+    'Stalks', 
+    'Shells', 
+    'Chaff', 
+    'Bagasse', 
+    'Leaves',
+    'Branches',
+    'Roots',
+    'Seeds',
+    'Pulp',
+    'Fibers',
+    'Compost',
+    'Mulch',
+    'Other'
+  ];
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -211,26 +269,7 @@ const FarmerListings = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
         {filteredListings.map((listing) => (
           <div key={listing.id} className="bg-white rounded-2xl shadow-md overflow-hidden">
-            {/* Image */}
-            <div className="relative h-48 bg-gray-200">
-              <img
-                src={listing.images[0]}
-                alt={listing.title}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute top-3 right-3">
-                <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(listing.status)}`}>
-                  {listing.status}
-                </span>
-              </div>
-              <div className="absolute top-3 left-3">
-                <span className={`px-2 py-1 rounded-full text-xs font-medium ${getQualityColor(listing.qualityGrade)}`}>
-                  Grade {listing.qualityGrade}
-                </span>
-              </div>
-            </div>
-
-            {/* Content */}
+            {/* Content (no image) */}
             <div className="p-6">
               <div className="flex items-start justify-between mb-3">
                 <div className="flex-1">
