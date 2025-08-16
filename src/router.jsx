@@ -9,14 +9,17 @@ import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import FarmerDashboard from './pages/FarmerDashboard';
-import FarmerListings from './pages/FarmerListings';
-import FarmerOffers from './pages/FarmerOffers';
 import FactoryDashboard from './pages/FactoryDashboard';
 import AdminDashboard from './pages/AdminDashboard';
 import CreateListing from './pages/CreateListing';
 import Listings from './pages/Listings';
 import ProductDetails from './pages/ProductDetails';
 import Profile from './pages/Profile';
+
+import UsersPage from './components/admin/UsersPage';
+import FactoriesPage from './components/admin/FactoriesPage';
+import PaymentsPage from './components/admin/PaymentsPage';
+
 
 export const router = createBrowserRouter([
   {
@@ -54,14 +57,6 @@ export const router = createBrowserRouter([
         element: <FarmerDashboard />,
       },
       {
-        path: 'listings',
-        element: <FarmerListings />,
-      },
-      {
-        path: 'offers',
-        element: <FarmerOffers />,
-      },
-      {
         path: 'create-listing',
         element: <CreateListing />,
       },
@@ -85,18 +80,30 @@ export const router = createBrowserRouter([
       },
     ],
   },
-  {
-    path: '/admin',
-    element: <DashboardLayout role="admin" />,
-    children: [
-      {
-        path: 'dashboard',
-        element: <AdminDashboard />,
-      },
-      {
-        path: 'profile',
-        element: <Profile />,
-      },
-    ],
-  },
+ {
+  path: '/admin',
+  element: <DashboardLayout role="admin" />,
+  children: [
+    {
+      path: 'dashboard',
+      element: <AdminDashboard />,
+    },
+    {
+      path: 'profile',
+      element: <Profile />,
+    },
+    {
+      path: 'users',
+      element: <UsersPage />,
+    },
+    {
+      path: 'factories',
+      element: <FactoriesPage />,
+    },
+    {
+      path: 'payments',
+      element: <PaymentsPage />,
+    },
+  ],
+}
 ]);
