@@ -1,6 +1,7 @@
 🧾 Project Name: Green Bridge
 
 🔧 Technologies Used:
+
 - React (with JSX)
 - Vite
 - Tailwind CSS
