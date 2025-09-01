@@ -1,4 +1,5 @@
 import React from 'react';
+import Swal from 'sweetalert2';
 
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -31,13 +32,41 @@ const Login = () => {
       setIsLoading(false);
       // Redirect based on email domain (mock logic)
       if (formData.email.includes('farmer')) {
-        navigate('/farmer/dashboard');
+        Swal.fire({
+          icon: 'success',
+          title: 'Login Successful',
+          text: 'Welcome, Farmer!',
+          timer: 1500,
+          showConfirmButton: false
+        });
+        setTimeout(() => navigate('/farmer/dashboard'), 1600);
       } else if (formData.email.includes('factory')) {
-        navigate('/factory/dashboard');
+        Swal.fire({
+          icon: 'success',
+          title: 'Login Successful',
+          text: 'Welcome, Factory!',
+          timer: 1500,
+          showConfirmButton: false
+        });
+        setTimeout(() => navigate('/factory/dashboard'), 1600);
       } else if (formData.email.includes('admin')) {
-        navigate('/admin/dashboard');
+        Swal.fire({
+          icon: 'success',
+          title: 'Login Successful',
+          text: 'Welcome, Admin!',
+          timer: 1500,
+          showConfirmButton: false
+        });
+        setTimeout(() => navigate('/admin/dashboard'), 1600);
       } else {
-        navigate('/farmer/dashboard'); // Default
+        Swal.fire({
+          icon: 'info',
+          title: 'Login Info',
+          text: 'Logged in as Farmer (default).',
+          timer: 1500,
+          showConfirmButton: false
+        });
+        setTimeout(() => navigate('/farmer/dashboard'), 1600);
       }
     }, 1000);
   };
@@ -131,15 +160,7 @@ const Login = () => {
           </button>
 
           {/* Demo Accounts */}
-          <div className="border-t border-gray-200 pt-6">
-            <p className="text-sm text-gray-500 text-center mb-3">Demo Accounts:</p>
-            <div className="space-y-2 text-xs text-gray-600">
-              <p><strong>Farmer:</strong> farmer@demo.com</p>
-              <p><strong>Factory:</strong> factory@demo.com</p>
-              <p><strong>Admin:</strong> admin@demo.com</p>
-              <p className="text-center">Password: demo123</p>
-            </div>
-          </div>
+      
 
           {/* Sign Up Link */}
           <p className="text-center text-sm text-gray-600">

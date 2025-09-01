@@ -1,7 +1,7 @@
 import React from 'react';
-
 import { Link } from 'react-router-dom';
 import { ArrowRight, Leaf, Recycle, Users, TrendingUp } from 'lucide-react';
+import Header from '../components/Header'; // 👈 Add this import
 
 const Home = () => {
   const features = [
@@ -36,6 +36,8 @@ const Home = () => {
 
   return (
     <div className="min-h-screen">
+      <Header /> {/* 👈 Header added here */}
+
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-green-50 to-green-100 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
